@@ -7,8 +7,6 @@
   imports = [
     ./plugins/mem0.nix
 
-    ./providers/9router.nix
-
     (import ./skills.nix { inherit inputs lib pkgs; })
     ./mcp.nix
   ];

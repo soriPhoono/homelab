@@ -22,6 +22,21 @@
         # extra. Its API calls run in the sandbox through gws, mounted below.
         services.hermes-agent.extraDependencyGroups = [ "google" ];
 
+        sops.secrets."api/9router-api-key" = { };
+
+        # 9router on sphoono-vps, over the tailnet. Hermes discovers the
+        # models from /v1/models, so none are listed here; pick the default
+        # with `hermes model`. key_cmd reads the sops secret at run time, so
+        # the key stays out of the store, ~/.hermes/.env and the sandbox.
+        services.hermes-agent.settings.providers."9router" = {
+          api = "https://sphoono-vps-9router.xerus-augmented.ts.net/v1";
+          key_cmd = "${lib.getExe' pkgs.coreutils "cat"} ${
+            lib.escapeShellArg config.sops.secrets."api/9router-api-key".path
+          }";
+          transport = "chat_completions";
+          discover_models = true;
+        };
+
         # Hermes is the top-level assistant and delegates project work to
         # OpenCode. With the gateway off and no backend this starts no
         # daemon: it only runs the activation that merges config.yaml and
