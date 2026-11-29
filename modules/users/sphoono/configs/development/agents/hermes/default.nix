@@ -5,7 +5,7 @@
   ...
 }:
 {
-  flake-file.inputs.hermes-agent.url = "github:soriPhoono/hermes-agent";
+  flake-file.inputs.hermes-agent.url = "github:soriPhoono/hermes-agent/feat/nix-profile-bot-mode";
 
   den.aspects.sphoono.development.agents.hermes = {
     homeManager =

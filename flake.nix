@@ -71,7 +71,7 @@
       flake = false;
     };
     hermes-agent = {
-      url = "github:soriPhoono/hermes-agent";
+      url = "github:soriPhoono/hermes-agent/feat/nix-profile-bot-mode";
       inputs = {
         flake-parts.follows = "flake-parts";
         home-manager.follows = "home-manager";
