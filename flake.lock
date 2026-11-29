@@ -473,11 +473,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1795963627,
-        "narHash": "sha256-OnDZSQCr+zRZ+vDCM3a8Q5ixdRB8/yBrPuW7Adq1n9w=",
+        "lastModified": 1795964008,
+        "narHash": "sha256-8rCJucJYMi7v9jhcfu1lL2Qy1RiFbpQ1Td02HMDGRtM=",
         "owner": "soriPhoono",
         "repo": "hermes-agent",
-        "rev": "6cac64f8c9d55913b676d2e08de4c3767f4ec388",
+        "rev": "53c19cbf490b5bcadb547b41672b9e8958859909",
         "type": "github"
       },
       "original": {
