@@ -37,6 +37,17 @@
           discover_models = true;
         };
 
+        # Primary-models is a 9router combo, so the default survives catalogue
+        # changes and failover happens in 9router. base_url and api_mode are
+        # set too: the merge into config.yaml is deep, and would otherwise
+        # keep the Anthropic values a runtime `hermes model` wrote there.
+        services.hermes-agent.settings.model = {
+          default = "Primary-models";
+          provider = "custom:9router";
+          base_url = "https://sphoono-vps-9router.xerus-augmented.ts.net/v1";
+          api_mode = "chat_completions";
+        };
+
         # Hermes is the top-level assistant and delegates project work to
         # OpenCode. With the gateway off and no backend this starts no
         # daemon: it only runs the activation that merges config.yaml and
