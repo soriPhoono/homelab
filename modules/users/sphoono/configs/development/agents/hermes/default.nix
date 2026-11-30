@@ -10,6 +10,9 @@
   den.aspects.sphoono.development.agents.hermes = {
     homeManager =
       { config, pkgs, ... }:
+      let
+        nixSandboxSocket = "${config.xdg.stateHome}/hermes/nix-daemon.sock";
+      in
       {
         imports = [
           inputs.hermes-agent.homeManagerModules.default
@@ -93,7 +96,29 @@
                 # The OAuth credentials. Writable, because OpenCode writes the
                 # refreshed token back.
                 "${home}/.local/share/opencode/auth.json:/root/.local/share/opencode/auth.json"
+                # Nix, building in this user's store through the untrusted
+                # daemon proxy below. The binaries are multi-call: each name
+                # is a symlink to nix, which dispatches on argv[0].
+                "${nixSandboxSocket}:/nix/var/nix/daemon-socket/socket"
+                # NixOS's pinned flake registry, so nixpkgs#… and <nixpkgs>
+                # resolve to the host's nixpkgs instead of the global one.
+                "/etc/nix/registry.json:/etc/nix/registry.json:ro"
+              ]
+              ++ map (name: "${pkgs.nix}/bin/${name}:/usr/local/bin/${name}:ro") [
+                "nix"
+                "nix-build"
+                "nix-instantiate"
+                "nix-shell"
+                "nix-store"
               ];
+
+            # Root in the container could write /nix/var, so "auto" might pick
+            # a local store over the read-only /nix/store; name the daemon.
+            docker_env = {
+              NIX_REMOTE = "daemon";
+              NIX_CONFIG = "experimental-features = nix-command flakes";
+              NIX_PATH = "nixpkgs=flake:nixpkgs";
+            };
           };
 
           hermesHomeFiles = {
@@ -104,6 +129,32 @@
             "skills/autonomous-ai-agents/opencode/SKILL.md" =
               builtins.readFile "${inputs.hermes-agent}/optional-skills/autonomous-ai-agents/opencode/SKILL.md";
           };
+        };
+
+        # Sandboxes reach the host's Nix daemon only through this proxy. Root
+        # in a rootless container is this user on the host, and this user is
+        # in trusted-users, which Nix treats as root-equivalent; the proxy
+        # forwards to the real daemon but treats its own clients as untrusted,
+        # so restricted settings (sandbox, substituters, trusted keys) passed
+        # from a sandbox are ignored.
+        systemd.user.services.hermes-nix-daemon = {
+          Unit.Description = "Untrusted Nix daemon proxy for Hermes sandboxes";
+          Service = {
+            ExecStartPre = [
+              "${lib.getExe' pkgs.coreutils "mkdir"} -p ${builtins.dirOf nixSandboxSocket}"
+              "${lib.getExe' pkgs.coreutils "rm"} -f ${nixSandboxSocket}"
+            ];
+            ExecStart = lib.concatStringsSep " " [
+              (lib.getExe pkgs.nix)
+              "daemon"
+              "--extra-experimental-features daemon-trust-override"
+              "--force-untrusted"
+              "--store daemon"
+              "--socket-path ${nixSandboxSocket}"
+            ];
+            Restart = "on-failure";
+          };
+          Install.WantedBy = [ "default.target" ];
         };
 
         assertions = [
