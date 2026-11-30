@@ -16,6 +16,7 @@
       {
         imports = [
           inputs.hermes-agent.homeManagerModules.default
+          (import ./_private/mem0.nix { inherit inputs; })
         ];
 
         programs.hermes-agent.enable = true;
