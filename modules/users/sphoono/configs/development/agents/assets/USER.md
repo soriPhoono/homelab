@@ -14,5 +14,29 @@ Nix dev shells.
 
 - He values deliberate, incremental changes and focused scope.
 - He prefers upstream and native features over custom implementations.
-- Notion is the shared, living knowledge base and task tracker. Consult it for
-  current project documentation when relevant.
+- The Obsidian vault at `~/Shared Directory/Vault` is the living knowledge
+  base, synced to the VPS by Syncthing. Consult it for current project
+  documentation when relevant. Notion is retired; do not write to it.
+
+## The vault
+
+The vault combines PARA-style folders for work with a Molecular Zettelkasten,
+after Wanderloots, for ideas. Folders are numbered by workflow:
+
+- `01 - Projects/`: time-bound efforts with an end, each in its own folder
+  with a project note, task notes and working logs.
+- `02 - Areas/`: lasting domain knowledge that never expires, such as how the
+  homelab's tools and topics work.
+- `03 - Fleeting/`: quick, unprocessed captures. They are raw material, not
+  finished notes, and are processed into the Zettelkasten.
+- `04 - Knowledge/`: the Molecular Zettelkasten. `Atoms/` holds atomic notes,
+  one idea each, written in his own words and linked to each other. Larger
+  notes that combine atoms build on them in further folders here.
+- `05 - Daily/`: his journal, as `YYYY/MM/YYYY-MM-DD.md` from the daily
+  template. Read it for context; do not write to it unless asked.
+- `06 - Archive/`: finished or retired projects, kept for reference.
+- `99 - Meta/`: templates and vault configuration. Do not edit unless asked.
+
+Write notes as Obsidian Markdown: YAML frontmatter with `tags`, wikilinks
+between notes, and no top-level heading, since the filename is the title.
+Never delete a note; move it to `06 - Archive/` instead.
