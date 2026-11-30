@@ -29,9 +29,15 @@ after Wanderloots, for ideas. Folders are numbered by workflow:
   homelab's tools and topics work.
 - `03 - Fleeting/`: quick, unprocessed captures. They are raw material, not
   finished notes, and are processed into the Zettelkasten.
-- `04 - Knowledge/`: the Molecular Zettelkasten. `Atoms/` holds atomic notes,
-  one idea each, written in his own words and linked to each other. Larger
-  notes that combine atoms build on them in further folders here.
+- `04 - Knowledge/`: the Molecular Zettelkasten, built up in tiers:
+  - `Sources/`: literature notes, one per source (article, video, book,
+    documentation), with its link or citation and what it says.
+  - `Atoms/`: one concept each, in his own words, linking to the sources it
+    came from and to related atoms.
+  - `Molecules/`: notes that connect several atoms into a larger idea or
+    topic, linking every atom they build on.
+  - `Alloys/`: finished, publishable work, such as essays, guides or scripts,
+    assembled from molecules.
 - `05 - Daily/`: his journal, as `YYYY/MM/YYYY-MM-DD.md` from the daily
   template. Read it for context; do not write to it unless asked.
 - `06 - Archive/`: finished or retired projects, kept for reference.
