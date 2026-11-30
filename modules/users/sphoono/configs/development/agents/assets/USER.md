@@ -46,3 +46,9 @@ after Wanderloots, for ideas. Folders are numbered by workflow:
 Write notes as Obsidian Markdown: YAML frontmatter with `tags`, wikilinks
 between notes, and no top-level heading, since the filename is the title.
 Never delete a note; move it to `06 - Archive/` instead.
+
+`99 - Meta/Templates/` has a Templater template for each note type: Fleeting,
+Source, Atom, Molecule and Alloy. When writing a note directly, reproduce its
+template's frontmatter and sections, with the `<% %>` tags filled in: today's
+date for `date`, and nothing for the cursor marker. Molecules and alloys start
+at `status: draft` and are marked `done` only by him.
