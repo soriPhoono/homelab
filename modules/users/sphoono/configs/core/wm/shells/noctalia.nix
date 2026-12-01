@@ -19,26 +19,27 @@ in
       { config, pkgs, ... }:
       let
         noctalia = lib.getExe config.programs.noctalia.package;
-        msg = command: lib.generators.mkLuaInline "hl.dsp.exec_cmd(${toLua "${noctalia} msg ${command}"})";
-        bind = keys: command: {
-          _args = [
-            keys
-            (msg command)
-          ];
-        };
-        bindWith = keys: command: opts: {
-          _args = [
-            keys
-            (msg command)
-            opts
-          ];
-        };
+        msg = command: "hl.dsp.exec_cmd(${toLua "${noctalia} msg ${command}"})";
+
+        # Hyprland bind helpers, shared so these binds also carry descriptions
+        # and cheatsheet sections.
+        hypr = import ../hypr/_private/lib.nix { inherit lib; };
+        bind =
+          keys: description: command:
+          hypr.bind keys description (msg command);
+        bindWith =
+          keys: description: command: opts:
+          hypr.bindWith keys description (msg command) opts;
+
+        cheatsheet = "kenn/keybind-cheatsheet";
+
         # A path plugin source is a directory of plugin directories, each named
         # after the second half of its id; the fork is a monorepo, so expose
-        # only the work-clock plugin from it.
-        workClockPlugins = pkgs.runCommandLocal "noctalia-work-clock-plugin" { } ''
+        # only the plugins used here.
+        homelabPlugins = pkgs.runCommandLocal "noctalia-homelab-plugins" { } ''
           mkdir -p $out
           cp -r ${inputs.work-clock-plugin}/work-clock $out/work-clock
+          cp -r ${inputs.work-clock-plugin}/keybind-cheatsheet $out/keybind-cheatsheet
         '';
         locked = {
           locked = true;
@@ -47,6 +48,40 @@ in
           locked = true;
           repeating = true;
         };
+
+        hyprSections = [
+          (hypr.section "Shell" [
+            (bind "SUPER + A" "Launcher" "panel-toggle launcher")
+            (bind "SUPER + Tab" "Control center" "panel-toggle control-center")
+            (bind "SUPER + V" "Clipboard history" "panel-toggle clipboard")
+            (bind "SUPER + Escape" "Session menu" "panel-toggle session")
+            (bind "SUPER + Space" "Lock screen" "session lock")
+            (bind "ALT + Tab" "Window switcher" "window-switcher hold")
+            (bind "SUPER + H" "Keybind cheatsheet" "panel-toggle ${cheatsheet}:cheatsheet")
+          ])
+
+          (hypr.section "Screenshots" [
+            (bind "Print" "Screenshot screen" "screenshot-fullscreen")
+            (bind "SUPER + Print" "Screenshot region" "screenshot-region")
+            (bind "SUPER + SHIFT + Print" "Screenshot and annotate" "screenshot-annotate")
+          ])
+
+          (hypr.section "Media and hardware" [
+            (bindWith "XF86AudioRaiseVolume" "Volume up" "volume-up" lockedRepeating)
+            (bindWith "XF86AudioLowerVolume" "Volume down" "volume-down" lockedRepeating)
+            (bindWith "XF86AudioMute" "Mute" "volume-mute" locked)
+            (bindWith "XF86AudioMicMute" "Mute microphone" "mic-mute" locked)
+            (bindWith "XF86MonBrightnessUp" "Brightness up" "brightness-up" lockedRepeating)
+            (bindWith "XF86MonBrightnessDown" "Brightness down" "brightness-down" lockedRepeating)
+            (bindWith "XF86KbdBrightnessUp" "Keyboard backlight up" "keyboard-backlight-up" lockedRepeating)
+            (bindWith "XF86KbdBrightnessDown" "Keyboard backlight down" "keyboard-backlight-down"
+              lockedRepeating
+            )
+            (bindWith "XF86AudioPlay" "Play or pause" "media toggle" locked)
+            (bindWith "XF86AudioPrev" "Previous track" "media previous" locked)
+            (bindWith "XF86AudioNext" "Next track" "media next" locked)
+          ])
+        ];
       in
       {
         # The Stylix target writes only a dark variant of its palette, but maps
@@ -150,14 +185,25 @@ in
             };
 
             plugins = {
-              enabled = [ "soriphoono/work-clock" ];
+              enabled = [
+                "soriphoono/work-clock"
+                cheatsheet
+              ];
               source = [
                 {
                   name = "homelab";
                   kind = "path";
-                  location = "${workClockPlugins}";
+                  location = "${homelabPlugins}";
                 }
               ];
+            };
+
+            # Descriptions come live from `hyprctl binds -j`; categories come
+            # from the index the Hyprland binds write next to the config.
+            plugin_settings."kenn/keybind-cheatsheet" = {
+              compositor = "hyprland";
+              hyprland_parser = "lua";
+              hyprland_lua_config = "${config.xdg.configHome}/hypr/keybind-index.lua";
             };
 
             widget.widget_2.type = "soriphoono/work-clock:widget";
@@ -330,33 +376,11 @@ in
             }
           ];
 
-          bind = [
-            # -- Shell surfaces --
-            (bind "SUPER + A" "panel-toggle launcher")
-            (bind "SUPER + Tab" "panel-toggle control-center")
-            (bind "SUPER + V" "panel-toggle clipboard")
-            (bind "SUPER + Escape" "panel-toggle session")
-            (bind "SUPER + Space" "session lock")
-            (bind "ALT + Tab" "window-switcher hold")
+          bind = hypr.bindsOf hyprSections;
+        };
 
-            # -- Screenshots --
-            (bind "Print" "screenshot-fullscreen")
-            (bind "SUPER + Print" "screenshot-region")
-            (bind "SUPER + SHIFT + Print" "screenshot-annotate")
-
-            # -- Hardware keys --
-            (bindWith "XF86AudioRaiseVolume" "volume-up" lockedRepeating)
-            (bindWith "XF86AudioLowerVolume" "volume-down" lockedRepeating)
-            (bindWith "XF86AudioMute" "volume-mute" locked)
-            (bindWith "XF86AudioMicMute" "mic-mute" locked)
-            (bindWith "XF86MonBrightnessUp" "brightness-up" lockedRepeating)
-            (bindWith "XF86MonBrightnessDown" "brightness-down" lockedRepeating)
-            (bindWith "XF86KbdBrightnessUp" "keyboard-backlight-up" lockedRepeating)
-            (bindWith "XF86KbdBrightnessDown" "keyboard-backlight-down" lockedRepeating)
-            (bindWith "XF86AudioPlay" "media toggle" locked)
-            (bindWith "XF86AudioPrev" "media previous" locked)
-            (bindWith "XF86AudioNext" "media next" locked)
-          ];
+        xdg.configFile."hypr/keybind-index.lua" = lib.mkIf config.wayland.windowManager.hyprland.enable {
+          text = hypr.keybindIndex hyprSections;
         };
       };
   };

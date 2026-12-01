@@ -177,26 +177,33 @@
         den.aspects.sphoono.development.agents.hermes
       ];
 
-      homeManager = { config, pkgs, ... }: {
-        programs.hermes-agent.desktop.enable = true;
-
-        # OpenCode Desktop binds the same Copilot key.
-        assertions = [
-          {
-            assertion = !(lib.elem pkgs.opencode-desktop config.home.packages);
-            message = "sphoono.development.agents.hermes.desktop and sphoono.development.agents.opencode.desktop both bind the Copilot key (SUPER + SHIFT + code:201); include only one of them.";
-          }
-        ];
-
-        wayland.windowManager.hyprland.settings.bind =
-          let
-            package = inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.desktop;
-            inherit (import ../../../core/wm/hypr/_private/lib.nix { inherit lib; }) bind exec;
-          in
-          [
-            (bind "SUPER + SHIFT + code:201" (exec "${lib.getExe pkgs.uwsm} app -- ${lib.getExe package}"))
+      homeManager =
+        { config, pkgs, ... }:
+        let
+          package = inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.desktop;
+          hypr = import ../../../core/wm/hypr/_private/lib.nix { inherit lib; };
+          apps = [
+            (hypr.section "Applications" [
+              (hypr.bind "SUPER + SHIFT + code:201" "Hermes Desktop" (
+                hypr.exec "${lib.getExe pkgs.uwsm} app -- ${lib.getExe package}"
+              ))
+            ])
           ];
-      };
+        in
+        {
+          programs.hermes-agent.desktop.enable = true;
+
+          # OpenCode Desktop binds the same Copilot key.
+          assertions = [
+            {
+              assertion = !(lib.elem pkgs.opencode-desktop config.home.packages);
+              message = "sphoono.development.agents.hermes.desktop and sphoono.development.agents.opencode.desktop both bind the Copilot key (SUPER + SHIFT + code:201); include only one of them.";
+            }
+          ];
+
+          wayland.windowManager.hyprland.settings.bind = hypr.bindsOf apps;
+          xdg.configFile."hypr/keybind-index.lua".text = hypr.keybindIndex apps;
+        };
     };
   };
 }
