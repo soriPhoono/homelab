@@ -347,6 +347,18 @@ in
                   end'')
               ];
             }
+            # The cheatsheet reads binds once and keeps a cache, so a switch
+            # that changes binds leaves it stale. Refresh it whenever Hyprland
+            # reloads its config; before noctalia is up this simply fails.
+            {
+              _args = [
+                "config.reloaded"
+                (lib.generators.mkLuaInline ''
+                  function()
+                    hl.exec_cmd(${toLua "${noctalia} msg plugin ${cheatsheet}:data all refresh"})
+                  end'')
+              ];
+            }
           ];
 
           layer_rule = [
