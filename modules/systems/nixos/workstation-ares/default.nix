@@ -43,6 +43,7 @@
       den.aspects.hosting.docker
       den.aspects.hosting.podman
       den.aspects.hosting.media
+      den.aspects.hosting.ollama.vulkan.igpu
     ];
     nixos =
       { pkgs, ... }:

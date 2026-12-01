@@ -1,7 +1,9 @@
 { pkgs, ... }: {
   imports = [
+    ./extensions/aerial.nix
     ./extensions/blink-cmp.nix
     ./extensions/bufferline.nix
+    ./extensions/codecompanion.nix
     ./extensions/colorful-menu.nix
     ./extensions/colorizer.nix
     ./extensions/comment.nix
@@ -10,11 +12,13 @@
     ./extensions/dashboard.nix
     ./extensions/diffview.nix
     ./extensions/direnv.nix
+    ./extensions/dropbar.nix
     ./extensions/fidget.nix
     ./extensions/gitsigns.nix
     ./extensions/illuminate.nix
     ./extensions/indent-blankline.nix
     ./extensions/keybinds.nix
+    ./extensions/lint.nix
     ./extensions/lspsaga.nix
     ./extensions/lualine.nix
     ./extensions/minimap.nix
@@ -25,6 +29,7 @@
     ./extensions/noice.nix
     ./extensions/notify.nix
     ./extensions/obsidian.nix
+    ./extensions/octo.nix
     ./extensions/overseer.nix
     ./extensions/persisted.nix
     ./extensions/presence.nix
@@ -40,6 +45,7 @@
     ./extensions/treesitter.nix
     ./extensions/trouble.nix
     ./extensions/undotree.nix
+    ./extensions/yanky.nix
     ./languages/bash.nix
     ./languages/clang.nix
     ./languages/common.nix
@@ -58,6 +64,7 @@
     ./languages/markdown.nix
     ./languages/nix.nix
     ./languages/python.nix
+    ./languages/qml.nix
     ./languages/rust.nix
     ./languages/sql.nix
     ./languages/terraform.nix

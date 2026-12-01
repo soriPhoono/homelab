@@ -49,6 +49,12 @@
             highlight = lib.generators.mkLuaInline "function(ctx) return require('colorful-menu').blink_components_highlight(ctx) end";
           };
         };
+        # Signature help while typing arguments. nvf's lsp-signature module
+        # refuses to run alongside blink.cmp, which ships its own.
+        signature = {
+          enabled = true;
+          window.show_documentation = false;
+        };
         fuzzy = {
           implementation = "prefer_rust";
           prebuilt_binaries.download = false;
