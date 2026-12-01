@@ -7,9 +7,19 @@
   ...
 }:
 {
+  # Pre-built from noctalia's binary cache. Hits need luciole's own pinned
+  # nixpkgs, so the input deliberately does not follow ours, and the `cachix`
+  # branch always points at the latest commit CI has cached.
   flake-file.inputs.luciole = {
-    url = "github:noctalia-dev/luciole";
-    inputs.nixpkgs.follows = "nixpkgs";
+    url = "github:noctalia-dev/luciole/cachix";
+    # Keeps flake-file's auto-follow from adding `nixpkgs.follows` back.
+    inputs.nixpkgs.autoFollow = false;
+  };
+  flake-file.nixConfig = {
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    ];
   };
 
   den.aspects.sphoono.core.wm.supporting.luciole = {

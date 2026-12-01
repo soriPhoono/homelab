@@ -7,10 +7,12 @@
     extra-substituters = [
       "https://numtide.cachix.org"
       "https://pre-commit-hooks.cachix.org/"
+      "https://noctalia.cachix.org"
     ];
     extra-trusted-public-keys = [
       "numtide.cachix.org-1:2ps1kLBUWjxIneOy1Ik6cQjb41X0iXVXeHigGmycPPE="
       "pre-commit-hooks.cachix.org-1:Pkk3Panw5AW24TOv6kz3PvLhlH8puAsJTBbOPmBo7Rc="
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
     ];
     extraSubstituters = [ ];
     extraTrustedPublicKeys = [ ];
@@ -93,8 +95,7 @@
       url = "github:denful/import-tree";
     };
     luciole = {
-      url = "github:noctalia-dev/luciole";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:noctalia-dev/luciole/cachix";
     };
     mattpocock-skills = {
       url = "github:mattpocock/skills/d81f3a183412e71a5b1e84ca21bc1a35eea03a60";

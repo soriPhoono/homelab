@@ -81,9 +81,6 @@ let
       [
         (bind "SUPER + Return" "Terminal" (app terminal))
         (bind "SUPER + E" "File manager" (app (lib.getExe config.programs.luciole.package)))
-        (bind "SUPER + SHIFT + E" "Terminal file manager" (
-          app "${terminal} -e ${lib.getExe config.programs.yazi.package}"
-        ))
       ]
       # The browser module only exists when sphoono.core is included.
       ++ lib.optional (config.programs ? zen-browser) (
