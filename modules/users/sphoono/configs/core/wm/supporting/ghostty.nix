@@ -1,5 +1,5 @@
 {
-  den.aspects.sphoono.core.wm.supporting = {
+  den.aspects.sphoono.core.wm.supporting.ghostty = {
     homeManager = {
       programs.ghostty.enable = true;
       xdg.mimeApps.defaultApplications =

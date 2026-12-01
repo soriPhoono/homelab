@@ -545,6 +545,26 @@
         "type": "github"
       }
     },
+    "luciole": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796089309,
+        "narHash": "sha256-n7InIiWTKGDGHmS2VhVCjZddrZzcxLjOLZi+GFoZVzs=",
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "rev": "28121e72f4c5aae5135e1b39e2292b61c75f9a3f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "type": "github"
+      }
+    },
     "mattpocock-skills": {
       "flake": false,
       "locked": {
@@ -804,6 +824,7 @@
         "home-manager": "home-manager",
         "impermanence": "impermanence",
         "import-tree": "import-tree",
+        "luciole": "luciole",
         "mattpocock-skills": "mattpocock-skills",
         "mem0": "mem0",
         "nix-index-database": "nix-index-database",

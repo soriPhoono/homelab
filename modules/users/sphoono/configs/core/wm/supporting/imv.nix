@@ -1,5 +1,5 @@
 {
-  den.aspects.sphoono.core.wm.supporting = {
+  den.aspects.sphoono.core.wm.supporting.imv = {
     homeManager = {
       programs.imv.enable = true;
       xdg.mimeApps.defaultApplications =
