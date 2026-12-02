@@ -1,6 +1,8 @@
 {
   imports = [
+    ./plugins/kubernetes.nix
     ./plugins/nix.nix
+    ./plugins/terraform.nix
   ];
 
   # External agents come from the ACP registry, not the extension store.
