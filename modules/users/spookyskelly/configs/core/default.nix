@@ -3,6 +3,7 @@
     includes = [
       den.aspects.spookyskelly.core.browser
       den.aspects.spookyskelly.core.communication
+      den.aspects.spookyskelly.core.google-chrome
       den.aspects.spookyskelly.core.office
     ];
 
