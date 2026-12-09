@@ -15,8 +15,7 @@ in
     extensions = [ "opentofu" ];
 
     userSettings = {
-      # A store path also reaches the Hyprland bind, which runs the unwrapped
-      # package and so would miss extraPackages.
+      # Pinned by store path, so a project's direnv shell cannot override it.
       lsp.tofu-ls.binary = {
         path = lib.getExe pkgs.tofu-ls;
         arguments = [ "serve" ];
