@@ -218,7 +218,22 @@
             map (name: "/var/lib/${name}") (lib.attrNames services)
             ++ lib.optional (!onOwnFilesystem root) root;
 
-          virtualisation.oci-containers.containers = lib.mapAttrs (_: s: s.container) services;
+          virtualisation.oci-containers.containers = lib.mapAttrs (_: s: s.container) services // {
+            # Cloudflare challenge solver behind Prowlarr's FlareSolverr
+            # proxy, at http://byparr:8191 on the shared docker network.
+            # Stateless and unauthenticated, so it is neither persisted nor
+            # published to the tailnet. Its browser scratch space lives in
+            # RAM, as upstream recommends, to spare the disk.
+            byparr = {
+              image = "ghcr.io/thephaseless/byparr:3.1.1";
+              environment = tz;
+              networks = [ "tailscale" ];
+              extraOptions = [
+                "--shm-size=1g"
+                "--tmpfs=/tmp:exec,mode=1777,size=1g"
+              ];
+            };
+          };
 
           # Kill switch: qbittorrent may only leave the host through
           # tailscale0. With an exit node set, Tailscale's table 52 routes
