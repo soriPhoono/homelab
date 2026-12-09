@@ -29,7 +29,7 @@ buildNpmPackage rec {
   '';
 
   nodejs = nodejs_22;
-  npmDepsHash = "sha256-v2ADTv6DcB65zWtAOBn/JAn6TRxOQ5ob2MTCSrRQbLc=";
+  npmDepsHash = "sha256-7pTYYpjO3vgqG5o/kKrcZ/7fb06V2T6XprJpUK9kcDc=";
 
   meta = {
     description = "Model Context Protocol server for Warudo";
