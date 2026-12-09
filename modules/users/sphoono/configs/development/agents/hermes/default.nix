@@ -5,14 +5,18 @@
   ...
 }:
 {
-  flake-file.inputs.hermes-agent.url = "github:soriPhoono/hermes-agent";
+  flake-file.inputs.hermes-agent.url = "github:soriPhoono/hermes-agent/feat/nix-profile-bot-mode";
 
   den.aspects.sphoono.development.agents.hermes = {
     homeManager =
       { config, pkgs, ... }:
+      let
+        nixSandboxSocket = "${config.xdg.stateHome}/hermes/nix-daemon.sock";
+      in
       {
         imports = [
           inputs.hermes-agent.homeManagerModules.default
+          (import ./_private/mem0.nix { inherit inputs; })
         ];
 
         programs.hermes-agent.enable = true;
@@ -21,6 +25,32 @@
         # Hermes venv, and needs Google's auth libraries from the `google`
         # extra. Its API calls run in the sandbox through gws, mounted below.
         services.hermes-agent.extraDependencyGroups = [ "google" ];
+
+        sops.secrets."api/9router-api-key" = { };
+
+        # 9router on sphoono-vps, over the tailnet. Hermes discovers the
+        # models from /v1/models, so none are listed here; pick the default
+        # with `hermes model`. key_cmd reads the sops secret at run time, so
+        # the key stays out of the store, ~/.hermes/.env and the sandbox.
+        services.hermes-agent.settings.providers."9router" = {
+          api = "https://sphoono-vps-9router.xerus-augmented.ts.net/v1";
+          key_cmd = "${lib.getExe' pkgs.coreutils "cat"} ${
+            lib.escapeShellArg config.sops.secrets."api/9router-api-key".path
+          }";
+          transport = "chat_completions";
+          discover_models = true;
+        };
+
+        # Primary-models is a 9router combo, so the default survives catalogue
+        # changes and failover happens in 9router. base_url and api_mode are
+        # set too: the merge into config.yaml is deep, and would otherwise
+        # keep the Anthropic values a runtime `hermes model` wrote there.
+        services.hermes-agent.settings.model = {
+          default = "Primary-models";
+          provider = "custom:9router";
+          base_url = "https://sphoono-vps-9router.xerus-augmented.ts.net/v1";
+          api_mode = "chat_completions";
+        };
 
         # Hermes is the top-level assistant and delegates project work to
         # OpenCode. With the gateway off and no backend this starts no
@@ -67,7 +97,29 @@
                 # The OAuth credentials. Writable, because OpenCode writes the
                 # refreshed token back.
                 "${home}/.local/share/opencode/auth.json:/root/.local/share/opencode/auth.json"
+                # Nix, building in this user's store through the untrusted
+                # daemon proxy below. The binaries are multi-call: each name
+                # is a symlink to nix, which dispatches on argv[0].
+                "${nixSandboxSocket}:/nix/var/nix/daemon-socket/socket"
+                # NixOS's pinned flake registry, so nixpkgs#… and <nixpkgs>
+                # resolve to the host's nixpkgs instead of the global one.
+                "/etc/nix/registry.json:/etc/nix/registry.json:ro"
+              ]
+              ++ map (name: "${pkgs.nix}/bin/${name}:/usr/local/bin/${name}:ro") [
+                "nix"
+                "nix-build"
+                "nix-instantiate"
+                "nix-shell"
+                "nix-store"
               ];
+
+            # Root in the container could write /nix/var, so "auto" might pick
+            # a local store over the read-only /nix/store; name the daemon.
+            docker_env = {
+              NIX_REMOTE = "daemon";
+              NIX_CONFIG = "experimental-features = nix-command flakes";
+              NIX_PATH = "nixpkgs=flake:nixpkgs";
+            };
           };
 
           hermesHomeFiles = {
@@ -78,6 +130,32 @@
             "skills/autonomous-ai-agents/opencode/SKILL.md" =
               builtins.readFile "${inputs.hermes-agent}/optional-skills/autonomous-ai-agents/opencode/SKILL.md";
           };
+        };
+
+        # Sandboxes reach the host's Nix daemon only through this proxy. Root
+        # in a rootless container is this user on the host, and this user is
+        # in trusted-users, which Nix treats as root-equivalent; the proxy
+        # forwards to the real daemon but treats its own clients as untrusted,
+        # so restricted settings (sandbox, substituters, trusted keys) passed
+        # from a sandbox are ignored.
+        systemd.user.services.hermes-nix-daemon = {
+          Unit.Description = "Untrusted Nix daemon proxy for Hermes sandboxes";
+          Service = {
+            ExecStartPre = [
+              "${lib.getExe' pkgs.coreutils "mkdir"} -p ${builtins.dirOf nixSandboxSocket}"
+              "${lib.getExe' pkgs.coreutils "rm"} -f ${nixSandboxSocket}"
+            ];
+            ExecStart = lib.concatStringsSep " " [
+              (lib.getExe pkgs.nix)
+              "daemon"
+              "--extra-experimental-features daemon-trust-override"
+              "--force-untrusted"
+              "--store daemon"
+              "--socket-path ${nixSandboxSocket}"
+            ];
+            Restart = "on-failure";
+          };
+          Install.WantedBy = [ "default.target" ];
         };
 
         assertions = [
@@ -99,26 +177,33 @@
         den.aspects.sphoono.development.agents.hermes
       ];
 
-      homeManager = { config, pkgs, ... }: {
-        programs.hermes-agent.desktop.enable = true;
-
-        # OpenCode Desktop binds the same Copilot key.
-        assertions = [
-          {
-            assertion = !(lib.elem pkgs.opencode-desktop config.home.packages);
-            message = "sphoono.development.agents.hermes.desktop and sphoono.development.agents.opencode.desktop both bind the Copilot key (SUPER + SHIFT + code:201); include only one of them.";
-          }
-        ];
-
-        wayland.windowManager.hyprland.settings.bind =
-          let
-            package = inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.desktop;
-            inherit (import ../../../core/wm/hypr/_private/lib.nix { inherit lib; }) bind exec;
-          in
-          [
-            (bind "SUPER + SHIFT + code:201" (exec "${lib.getExe pkgs.uwsm} app -- ${lib.getExe package}"))
+      homeManager =
+        { config, pkgs, ... }:
+        let
+          package = inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.desktop;
+          hypr = import ../../../core/wm/hypr/_private/lib.nix { inherit lib; };
+          apps = [
+            (hypr.section "Applications" [
+              (hypr.bind "SUPER + SHIFT + code:201" "Hermes Desktop" (
+                hypr.exec "${lib.getExe pkgs.uwsm} app -- ${lib.getExe package}"
+              ))
+            ])
           ];
-      };
+        in
+        {
+          programs.hermes-agent.desktop.enable = true;
+
+          # OpenCode Desktop binds the same Copilot key.
+          assertions = [
+            {
+              assertion = !(lib.elem pkgs.opencode-desktop config.home.packages);
+              message = "sphoono.development.agents.hermes.desktop and sphoono.development.agents.opencode.desktop both bind the Copilot key (SUPER + SHIFT + code:201); include only one of them.";
+            }
+          ];
+
+          wayland.windowManager.hyprland.settings.bind = hypr.bindsOf apps;
+          xdg.configFile."hypr/keybind-index.lua".text = hypr.keybindIndex apps;
+        };
     };
   };
 }

@@ -1,4 +1,12 @@
-{ inputs, lib, ... }: {
+{ inputs, lib, ... }:
+let
+  # The caches the flake's own parts declare (flake.nix nixConfig, generated
+  # from flake-system/_meta). Declared on the daemon too, so every client
+  # uses them, including untrusted ones such as the Hermes sandbox proxy,
+  # which may not add substituters of its own.
+  flakeCaches = (import ../flake.nix).nixConfig;
+in
+{
   den = {
     default = {
       nixos = { config, ... }: {
@@ -34,6 +42,8 @@
                 "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
                 "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
               ];
+              inherit (flakeCaches) extra-substituters;
+              inherit (flakeCaches) extra-trusted-public-keys;
             };
             # Opinionated: disable channels
             channel.enable = false;

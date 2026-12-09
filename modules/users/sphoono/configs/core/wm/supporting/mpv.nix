@@ -1,5 +1,5 @@
 {
-  den.aspects.sphoono.core.wm.supporting = {
+  den.aspects.sphoono.core.wm.supporting.mpv = {
     homeManager = {
       programs.mpv.enable = true;
       xdg.mimeApps.defaultApplications =

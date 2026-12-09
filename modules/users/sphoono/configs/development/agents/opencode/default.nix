@@ -44,6 +44,17 @@
     }:
     let
       desktop = pkgs.opencode-desktop;
+      hypr = import ../../../core/wm/hypr/_private/lib.nix { inherit lib; };
+      apps = [
+        (hypr.section "Applications" [
+          # The Copilot key sends Super_L + Shift_L + F23. F23 is xkb keycode
+          # 201, which the default keymap maps to XF86TouchpadOff, so match
+          # the raw keycode rather than a keysym.
+          (hypr.bind "SUPER + SHIFT + code:201" "OpenCode Desktop" (
+            hypr.exec "${lib.getExe pkgs.uwsm} app -- ${lib.getExe desktop}"
+          ))
+        ])
+      ];
     in
     {
       home.packages = [ desktop ];
@@ -57,15 +68,7 @@
         }
       ];
 
-      wayland.windowManager.hyprland.settings.bind =
-        let
-          inherit (import ../../../core/wm/hypr/_private/lib.nix { inherit lib; }) bind exec;
-        in
-        [
-          # The Copilot key sends Super_L + Shift_L + F23. F23 is xkb keycode
-          # 201, which the default keymap maps to XF86TouchpadOff, so match
-          # the raw keycode rather than a keysym.
-          (bind "SUPER + SHIFT + code:201" (exec "${lib.getExe pkgs.uwsm} app -- ${lib.getExe desktop}"))
-        ];
+      wayland.windowManager.hyprland.settings.bind = hypr.bindsOf apps;
+      xdg.configFile."hypr/keybind-index.lua".text = hypr.keybindIndex apps;
     };
 }

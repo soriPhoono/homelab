@@ -8,6 +8,7 @@
       den.aspects.sphoono.core.communication
       den.aspects.sphoono.core.office
       den.aspects.sphoono.core.syncthing
+      den.aspects.sphoono.core.compatibility
     ];
 
     homeManager = { pkgs, ... }: {
