@@ -57,6 +57,7 @@ onto the same base aspect. Nothing else changes.
 - `modules/aspects/` — the reusable aspects, and the bulk of the repo.
 - `modules/systems/nixos/<host>/` — per-host configuration, disk layout
   and hardware report.
+- `modules/systems/droid/<host>/` — Android devices, through nix-on-droid.
 - `modules/users/`, `modules/homes/` — user aspects and home-manager
   homes.
 - `modules/inputs.nix` — flake inputs.

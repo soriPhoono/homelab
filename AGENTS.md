@@ -20,6 +20,9 @@ Configuration is expressed as _aspects_: composable units declared under
 - `modules/aspects/` — reusable aspects, only the most general of modules.
 - `modules/systems/nixos/<host>/` — per-host configuration, disko layout
   and the `facter.json` hardware report.
+- `modules/systems/droid/` — nix-on-droid (Android) support in
+  `default.nix`, and one directory per phone. See
+  [Add an Android device](#add-an-android-device).
 - `modules/systems/darwin/`, `modules/systems/wsl/` — future planning,
   currently empty scaffolding.
 - `modules/users/<name>.nix` — `den.aspects.<name>` for a user.
@@ -112,6 +115,11 @@ Each of these fails with a message that points somewhere unhelpful.
 - **Untracked files are invisible to the flake.** A new file that has not
   been `git add`ed produces `attribute '<name>' missing` for everything
   it defines. Check `git status` before debugging the code.
+- **nix-on-droid hosts have no systemd and no `/run`.** Home Manager
+  services are written but never started. sops-nix runs on activation
+  instead, and reads the age key from `~/.config/sops/age/keys.txt`, which
+  is copied to the phone by hand. A `homeManager` module that only works
+  under systemd does nothing there.
 - **Unfree packages are declared per aspect**, with
   `(den.batteries.unfree [ "pname" ])` in that aspect's `includes`.
   `unfree.packages` is a merging list, so several aspects can each
@@ -255,6 +263,21 @@ Every recipe ends with the [verification tests](#verification-tests).
    nixos-facter wired up with
    `hardware.facter.reportPath = ./facter.json;`.
 3. `git add` the directory, then run the gates against `<host>`.
+
+### Add an Android device
+
+1. Create `modules/systems/droid/<host>/default.nix` declaring
+   `den.hosts.aarch64-linux.<host>` with `nixOnDroid.enable = true;` and
+   a single `users.<user> = { };`. nix-on-droid has exactly one user.
+2. Configure the device in `den.aspects.<host>.nixOnDroid`, and the user
+   in `den.aspects."<user>@<host>"` as on any host.
+3. `git add` the directory, then run the gates with
+   `nixOnDroidConfigurations.<host>` in place of `nixosConfigurations`,
+   with `--impure`, on `config.home-manager.config.home.activationPackage`
+   and on `config.assertions`. The full generation reads the device's
+   uid and gid with `id`, so it only evaluates on the phone.
+4. Apply it on the phone:
+   `nix-on-droid switch --flake github:soriPhoono/homelab#<host>`.
 
 ### Add a user
 
