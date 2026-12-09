@@ -30,16 +30,17 @@
         # kill switch below matches on this instead.
         qbittorrentMac = "02:71:62:74:00:01";
 
-        # One published media service: its state directory under /var/lib
-        # and an oci-container exposed on the tailnet as
-        # `<host>-<serviceName>`.
+        # One media service: its state directory under /var/lib and an
+        # oci-container on the shared `tailscale` network, where the others
+        # reach it by name. With a `serviceName` it is also exposed on the
+        # tailnet as `<host>-<serviceName>`; without one it stays internal.
         mkService =
           name:
           {
             image,
-            serviceName,
-            containerPort,
             volumes,
+            serviceName ? null,
+            containerPort ? null,
             environment ? { },
             extra ? { },
           }:
@@ -49,10 +50,12 @@
               inherit image volumes;
               environment = tz // environment;
               networks = [ "tailscale" ];
-              labels = import ./_private/docktail-labels.nix {
-                inherit (config.networking) hostName;
-                inherit serviceName containerPort;
-              };
+              labels = lib.optionalAttrs (serviceName != null) (
+                import ./_private/docktail-labels.nix {
+                  inherit (config.networking) hostName;
+                  inherit serviceName containerPort;
+                }
+              );
             } extra;
           };
 
@@ -70,6 +73,43 @@
               "${root}/downloads:/downloads"
             ];
             extra.extraOptions = [ "--mac-address=${qbittorrentMac}" ];
+          };
+          # Usenet download client, for Prowlarr and the *arrs. Completed
+          # jobs land in the shared downloads directory; jobs in progress
+          # stay outside it, where the *arrs never see them.
+          sabnzbd = {
+            image = "linuxserver/sabnzbd:5.1.3";
+            serviceName = "usenet";
+            containerPort = 8080;
+            environment = linuxserver;
+            volumes = [
+              "/var/lib/sabnzbd:/config"
+              "${root}/downloads:/downloads"
+              "${root}/incomplete:/incomplete-downloads"
+            ];
+          };
+          # I2P router. qbittorrent torrents over I2P through its SAM bridge
+          # (i2pd:7656) and Prowlarr reaches .i2p indexers through its HTTP
+          # proxy (i2pd:4444), which has no outproxy to the clearnet. Not
+          # published: its web console has no authentication. Runs as root,
+          # like the rest of the stack, to own its bind-mounted data
+          # directory; that mount hides the image's i2pd.conf, so the
+          # listeners are opened to the docker network here instead.
+          i2pd = {
+            image = "purplei2p/i2pd:release-3.0.0.1";
+            volumes = [
+              "/var/lib/i2pd:/home/i2pd/data"
+            ];
+            extra = {
+              user = "0:0";
+              cmd = [
+                "--log=stdout"
+                "--http.address=0.0.0.0"
+                "--httpproxy.address=0.0.0.0"
+                "--socksproxy.address=0.0.0.0"
+                "--sam.address=0.0.0.0"
+              ];
+            };
           };
           prowlarr = {
             image = "linuxserver/prowlarr:2.5.2";
@@ -205,6 +245,7 @@
             map (dir: "d ${dir} 0755 root root -") [
               root
               "${root}/downloads"
+              "${root}/incomplete"
               "${root}/movies"
               "${root}/shows"
               "${root}/music"
@@ -239,7 +280,8 @@
           # tailscale0. With an exit node set, Tailscale's table 52 routes
           # its internet traffic there; without one, the traffic would fall
           # back to the physical uplink and is dropped instead. Traffic to
-          # other containers on the bridge (docktail, the *arrs) is kept.
+          # other containers on the bridge (docktail, the *arrs, and i2pd's
+          # SAM bridge for I2P torrents) is kept.
           # DOCKER-USER runs ahead of Docker's own FORWARD rules and is
           # never flushed by Docker; the rules are re-applied idempotently
           # on every firewall start or reload.
