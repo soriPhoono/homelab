@@ -157,10 +157,6 @@
     templates = {
       url = "github:soriphoono/templates";
       inputs = {
-        agenix-shell.inputs = {
-          flake-parts.follows = "flake-parts";
-          treefmt-nix.follows = "treefmt-nix";
-        };
         flake-file.follows = "flake-file";
         flake-parts.follows = "flake-parts";
         nixpkgs.follows = "nixpkgs";

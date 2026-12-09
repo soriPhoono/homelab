@@ -1,13 +1,20 @@
 {
   den.aspects.sphoono.development.editors.zed = {
     homeManager =
-      { lib, pkgs, ... }:
+      {
+        config,
+        lib,
+        pkgs,
+        ...
+      }:
       let
         hypr = import ../../../core/wm/hypr/_private/lib.nix { inherit lib; };
         apps = [
           (hypr.section "Applications" [
+            # The profile's zeditor is the wrapper that puts extraPackages on
+            # PATH; the bare package would miss every language server.
             (hypr.bind "SUPER + C" "Zed editor" (
-              hypr.exec "${lib.getExe pkgs.uwsm} app -- ${lib.getExe pkgs.zed-editor}"
+              hypr.exec "${lib.getExe pkgs.uwsm} app -- ${config.home.profileDirectory}/bin/zeditor"
             ))
           ])
         ];
