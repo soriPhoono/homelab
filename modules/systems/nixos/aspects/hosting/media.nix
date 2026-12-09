@@ -90,7 +90,11 @@
           };
           # I2P router. qbittorrent torrents over I2P through its SAM bridge
           # (i2pd:7656) and Prowlarr reaches .i2p indexers through its HTTP
-          # proxy (i2pd:4444), which has no outproxy to the clearnet. Not
+          # proxy (i2pd:4444). Prowlarr refuses to save a proxy that fails
+          # its test against prowlarr.servarr.com, so clearnet requests on
+          # that proxy leave through StormyCloud's outproxy, I2P's default
+          # provider; only proxy-tagged indexers and that test use it. It is
+          # addressed by its .b32.i2p name, which needs no address book. Not
           # published: its web console has no authentication. Runs as root,
           # like the rest of the stack, to own its bind-mounted data
           # directory; that mount hides the image's i2pd.conf, so the
@@ -106,6 +110,7 @@
                 "--log=stdout"
                 "--http.address=0.0.0.0"
                 "--httpproxy.address=0.0.0.0"
+                "--httpproxy.outproxy=http://5d4s7pcvfdpftfk7npc7hllyujhufsdprtrf4o53i44rgsa2xbwa.b32.i2p"
                 "--socksproxy.address=0.0.0.0"
                 "--sam.address=0.0.0.0"
               ];
