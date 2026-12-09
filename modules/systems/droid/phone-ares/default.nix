@@ -3,19 +3,19 @@
 #
 # First install: install the Nix-on-Droid app, let it bootstrap, then
 #
-#   nix-on-droid switch --flake github:soriPhoono/homelab#phone-iris
+#   nix-on-droid switch --flake github:soriPhoono/homelab#phone-ares
 #
 # Before the first switch, copy the user's age key to
 # ~/.config/sops/age/keys.txt on the phone, or the git identity and SSH key
 # stay encrypted.
 { den, ... }:
 {
-  den.hosts.aarch64-linux.phone-iris = {
+  den.hosts.aarch64-linux.phone-ares = {
     nixOnDroid.enable = true;
     users.sphoono = { };
   };
 
-  den.aspects.phone-iris.nixOnDroid =
+  den.aspects.phone-ares.nixOnDroid =
     { config, pkgs, ... }:
     {
       time.timeZone = "America/Chicago";
@@ -24,7 +24,7 @@
       terminal.font = "${pkgs.nerd-fonts.sauce-code-pro}/share/fonts/truetype/NerdFonts/SauceCodePro/SauceCodeProNerdFontMono-Regular.ttf";
     };
 
-  den.aspects."sphoono@phone-iris".includes = [
+  den.aspects."sphoono@phone-ares".includes = [
     # No NixOS host to inherit the theme from.
     den.aspects.stylix.standalone
     den.aspects.sphoono.ssh
