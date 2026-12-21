@@ -24,13 +24,6 @@ services:
       PORT: "20128"
       # Request logs hold prompts and code.
       ENABLE_REQUEST_LOGS: "false"
-    # Resolve public names through Quad9 rather than the host's resolver,
-    # which forwards to the tailnet's MagicDNS: when its upstream went dark,
-    # every provider login and token refresh failed. Docker's embedded DNS
-    # still answers for the stack's own services and forwards the rest here.
-    dns:
-      - 9.9.9.9
-      - 149.112.112.112
     networks:
       - default
       - tailscale
