@@ -32,6 +32,7 @@
       den.aspects.desktop.domains.gaming.desktop
       # -- Desktop applications (scoped) --
       den.aspects.desktop.tools.partition-manager
+      den.aspects.desktop.tools.virt-manager
       den.aspects.desktop.tools.virtualbox
       # -- External device interaction --
       den.aspects.core.hardware.hid.keyboards.qmk
