@@ -12,7 +12,11 @@ services:
       - default
       - tailscale
     volumes:
-      # Holds config.xml, the device key and the synced Vault folder.
+      # Holds config/ (config.xml and the device key, which must never be
+      # shared) and Shared/, the synced "Shared Directory" folder. The
+      # folder's path is /var/syncthing/Shared, set in config.xml, not here:
+      # if the folder is ever re-added, give it that path, never ~ (the
+      # Syncthing home), which would share config/ with every device.
       - syncthing-data:/var/syncthing
     # DockTail reads container labels only; Swarm applies top-level labels to
     # each task container, whereas deploy.labels stay on the service object.
