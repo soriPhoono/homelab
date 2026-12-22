@@ -12,19 +12,22 @@ _: {
       "lazy"
       "mason"
     ];
-    extraSpellWords."en.utf-8" = [
-      "nvf"
-      "sphoono"
-      "homelab"
-      "tailnet"
-      "neovim"
-      "nixpkgs"
-      "NixOS"
-      "sops"
-      "treefmt"
-      "direnv"
-      "Obsidian"
-      "markdownlint"
-    ];
+    # extraSpellWords is disabled until nvf sets HOME in its spellfile builder:
+    # Neovim 0.13 exits 1 under the build sandbox's unwritable HOME, failing
+    # nvf-compile-spellfiles. Restore this list once nvf is fixed.
+    # extraSpellWords."en.utf-8" = [
+    #   "nvf"
+    #   "sphoono"
+    #   "homelab"
+    #   "tailnet"
+    #   "neovim"
+    #   "nixpkgs"
+    #   "NixOS"
+    #   "sops"
+    #   "treefmt"
+    #   "direnv"
+    #   "Obsidian"
+    #   "markdownlint"
+    # ];
   };
 }
