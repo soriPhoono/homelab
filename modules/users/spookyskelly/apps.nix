@@ -2,8 +2,6 @@
   den.aspects.spookyskelly = {
     includes = [
       (den.batteries.unfree [
-        "discord"
-        "discord-unwrapped"
         "obsidian"
         "firefox-bin-unwrapped"
         "firefox-bin"
@@ -11,7 +9,6 @@
     ];
     homeManager = { pkgs, ... }: {
       programs = {
-        discord.enable = true;
         element-desktop.enable = true;
         obsidian.enable = true;
         obs-studio.enable = true;
