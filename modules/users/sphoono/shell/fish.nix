@@ -2,19 +2,19 @@
 {
   flake-file.inputs = {
     fish-bass = {
-      url = "github:edc/bass/v1.0";
+      url = "github:edc/bass";
       flake = false;
     };
     fish-sponge = {
-      url = "github:meaningful-ooo/sponge/1.1.0";
+      url = "github:meaningful-ooo/sponge";
       flake = false;
     };
     fish-done = {
-      url = "github:franciscolourenco/done/1.21.1";
+      url = "github:franciscolourenco/done";
       flake = false;
     };
     fish-pisces = {
-      url = "github:laughedelic/pisces/v0.7.0";
+      url = "github:laughedelic/pisces";
       flake = false;
     };
   };
@@ -35,8 +35,6 @@
               buildPhase = ''
                 substituteInPlace functions/bass.fish \
                   --replace-fail "python " "${python3}/bin/python3 "
-                substituteInPlace functions/__bass.py \
-                  --replace-fail "env_reader = \"python -c " "env_reader = \"${python3}/bin/python3 -c "
               '';
 
               installPhase = ''

@@ -20,11 +20,11 @@
 
   inputs = {
     awesome-ai-agent-skills = {
-      url = "github:seb1n/awesome-ai-agent-skills/75865a5d037a4cdaa7f409a4ec14ab9b0292920b";
+      url = "github:seb1n/awesome-ai-agent-skills";
       flake = false;
     };
     awesome-copilot = {
-      url = "github:github/awesome-copilot/d6131471b85fbb4799e64175ebc42c9309ecc28a";
+      url = "github:github/awesome-copilot";
       flake = false;
     };
     comin = {
@@ -46,19 +46,19 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     fish-bass = {
-      url = "github:edc/bass/v1.0";
+      url = "github:edc/bass";
       flake = false;
     };
     fish-done = {
-      url = "github:franciscolourenco/done/1.21.1";
+      url = "github:franciscolourenco/done";
       flake = false;
     };
     fish-pisces = {
-      url = "github:laughedelic/pisces/v0.7.0";
+      url = "github:laughedelic/pisces";
       flake = false;
     };
     fish-sponge = {
-      url = "github:meaningful-ooo/sponge/1.1.0";
+      url = "github:meaningful-ooo/sponge";
       flake = false;
     };
     flake-file = {
@@ -67,10 +67,6 @@
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
-    };
-    herdr-nvim = {
-      url = "github:ChmaraX/herdr-nvim/v1.1.0";
-      flake = false;
     };
     hermes-agent = {
       url = "github:soriPhoono/hermes-agent/feat/nix-profile-bot-mode";
@@ -98,7 +94,7 @@
       url = "github:noctalia-dev/luciole/cachix";
     };
     mattpocock-skills = {
-      url = "github:mattpocock/skills/d81f3a183412e71a5b1e84ca21bc1a35eea03a60";
+      url = "github:mattpocock/skills";
       flake = false;
     };
     mem0 = {

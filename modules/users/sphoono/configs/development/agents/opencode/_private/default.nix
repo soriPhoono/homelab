@@ -5,7 +5,7 @@
 }:
 {
   imports = [
-    ./plugins/mem0.nix
+    ./plugins/honcho.nix
 
     (import ./skills.nix { inherit inputs lib pkgs; })
     ./mcp.nix
@@ -44,8 +44,7 @@
       ${builtins.readFile ../assets/AGENTS.md}
     '';
     agents = {
-      coding-agent = ../../assets/agent-roles/coding.md;
-      devops = ../../assets/agent-roles/nix-infrastructure.md;
+      coding-agent = ../assets/agent-roles/coding.md;
     };
   };
 }

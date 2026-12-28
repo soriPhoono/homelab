@@ -13,41 +13,6 @@ let
         category: names: lib.genAttrs names (name: "${inputs.awesome-ai-agent-skills}/${category}/${name}")
       )
       {
-        agent-engineering = [
-          "agent-evaluation"
-          "agent-observability"
-          "human-in-the-loop"
-          "mcp-server-building"
-          "multi-agent-orchestration"
-          "tool-schema-design"
-        ];
-        agent-security = [
-          "agent-red-teaming"
-          "prompt-injection-defense"
-          "skill-supply-chain-audit"
-        ];
-        ai-ml-operations = [
-          "data-labeling"
-          "hyperparameter-tuning"
-          "ml-pipeline-creation"
-          "model-deployment"
-          "model-training"
-        ];
-        api-and-integration = [
-          "api-design"
-          "api-integration"
-          "graphql-api-design"
-          "oauth-2-0-setup"
-          "webhook-setup"
-        ];
-        code-and-development = [
-          "code-documentation"
-          "code-review"
-          "debugging"
-          "refactoring"
-          "testing"
-          "version-control"
-        ];
         communication = [
           "chatbot-conversation-design"
           "email-drafting"
@@ -75,27 +40,6 @@ let
           "data-visualization"
           "exploratory-data-analysis"
           "sql-query-generation"
-        ];
-        database = [
-          "database-backup"
-          "database-migration"
-          "database-schema-design"
-          "database-seeding"
-          "query-optimization"
-        ];
-        design-and-ui-ux = [
-          "accessibility-testing"
-          "frontend-design"
-          "logo-design"
-          "user-flow-mapping"
-          "wireframing"
-        ];
-        devops-and-infrastructure = [
-          "ci-cd"
-          "cloud-monitoring"
-          "docker-compose-setup"
-          "infrastructure-as-code"
-          "kubernetes-deployment"
         ];
         documents-and-files = [
           "pdf-processing"
@@ -140,13 +84,6 @@ let
           "lead-scoring"
           "proposal-generation"
           "sales-email-sequences"
-        ];
-        security = [
-          "dependency-scanning"
-          "dynamic-application-security-testing"
-          "security-audit"
-          "static-application-security-testing"
-          "threat-modeling"
         ];
         writing-and-content = [
           "blog-post-writing"

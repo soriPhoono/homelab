@@ -1,23 +1,20 @@
 { inputs, ... }: {
-  flake-file.inputs.nix-skills.url = "github:sudosubin/nix-skills";
-
-  # Inputs the opencode aspect consumes. nix-skills has not yet indexed
-  # awesome-copilot and mattpocock-skills (tracked in its sources.json but no
-  # skill data generated), so those two are taken directly instead of through
-  # pkgs.agent-skills.
+  # Inputs the opencode aspect consumes. nix-skills does not index
+  # sufficiently large skill repos, so they are also added manually
   flake-file.inputs = {
     awesome-ai-agent-skills = {
-      url = "github:seb1n/awesome-ai-agent-skills/75865a5d037a4cdaa7f409a4ec14ab9b0292920b";
+      url = "github:seb1n/awesome-ai-agent-skills";
       flake = false;
     };
     awesome-copilot = {
-      url = "github:github/awesome-copilot/d6131471b85fbb4799e64175ebc42c9309ecc28a";
+      url = "github:github/awesome-copilot";
       flake = false;
     };
     mattpocock-skills = {
-      url = "github:mattpocock/skills/d81f3a183412e71a5b1e84ca21bc1a35eea03a60";
+      url = "github:mattpocock/skills";
       flake = false;
     };
+    nix-skills.url = "github:sudosubin/nix-skills";
   };
 
   den.aspects.sphoono.development.agents.opencode = {
