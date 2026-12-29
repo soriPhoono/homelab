@@ -107,15 +107,5 @@ in
   create-readme = "${inputs.awesome-copilot}/skills/create-readme";
   # Work with git repos
   git-commit = "${inputs.awesome-copilot}/skills/git-commit";
-  # Work with the Obsidian vault: markdown, bases, canvas and CLI
-  inherit (pkgs.agent-skills.github.obsidianmd.obsidian-skills)
-    defuddle
-    json-canvas
-    knap
-    obsidian-bases
-    obsidian-cli
-    obsidian-headless
-    obsidian-markdown
-    ;
 }
 // awesomeSkills
