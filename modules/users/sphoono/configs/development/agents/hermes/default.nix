@@ -12,6 +12,7 @@
       { config, pkgs, ... }:
       let
         nixSandboxSocket = "${config.xdg.stateHome}/hermes/nix-daemon.sock";
+        hermesPackage = import ./_private/package.nix { inherit inputs pkgs; };
       in
       {
         imports = [
@@ -20,6 +21,7 @@
         ];
 
         programs.hermes-agent.enable = true;
+        services.hermes-agent.package = hermesPackage;
 
         # The bundled google-workspace skill's OAuth setup script runs on the
         # Hermes venv, and needs Google's auth libraries from the `google`
@@ -180,7 +182,7 @@
       homeManager =
         { config, pkgs, ... }:
         let
-          package = inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.desktop;
+          package = (import ./_private/package.nix { inherit inputs pkgs; }).hermesDesktop;
           hypr = import ../../../core/wm/hypr/_private/lib.nix { inherit lib; };
           apps = [
             (hypr.section "Applications" [
