@@ -3,9 +3,12 @@
   lib,
   pkgs,
 }:
+{ config, ... }:
 {
   imports = [
     ./plugins/honcho.nix
+
+    ./providers/9router.nix
 
     (import ./skills.nix { inherit inputs lib pkgs; })
     ./mcp.nix
@@ -33,7 +36,14 @@
                     pkgs.python3
                   ]
                 } \
-                --run 'export OPENCODE_DISABLE_CLAUDE_CODE=1'
+                --run 'export OPENCODE_DISABLE_CLAUDE_CODE=1' \
+                --run '[ ! -r ${
+                  lib.escapeShellArg config.sops.secrets."api/honcho-api-key".path
+                } ] || export HONCHO_API_KEY="$(< ${
+                  lib.escapeShellArg config.sops.secrets."api/honcho-api-key".path
+                })"' \
+                --set HONCHO_WORKSPACE software-development \
+                --set HONCHO_PEER_NAME ${lib.escapeShellArg config.home.username}
             fi
           done
         '';

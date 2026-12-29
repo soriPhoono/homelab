@@ -2,6 +2,11 @@
   # Inputs the opencode aspect consumes. nix-skills does not index
   # sufficiently large skill repos, so they are also added manually
   flake-file.inputs = {
+    honcho = {
+      url = "github:plastic-labs/honcho";
+      flake = false;
+    };
+
     awesome-ai-agent-skills = {
       url = "github:seb1n/awesome-ai-agent-skills";
       flake = false;
@@ -34,7 +39,6 @@
   # servers, skills and plugin above.
   den.aspects.sphoono.development.agents.opencode.desktop.homeManager =
     {
-      config,
       lib,
       pkgs,
       ...
@@ -55,15 +59,6 @@
     in
     {
       home.packages = [ desktop ];
-
-      # Hermes Desktop binds the same Copilot key. `or false` covers homes
-      # that do not import the hermes-agent module at all.
-      assertions = [
-        {
-          assertion = !(config.programs.hermes-agent.desktop.enable or false);
-          message = "sphoono.development.agents.opencode.desktop and sphoono.development.agents.hermes.desktop both bind the Copilot key (SUPER + SHIFT + code:201); include only one of them.";
-        }
-      ];
 
       wayland.windowManager.hyprland.settings.bind = hypr.bindsOf apps;
       xdg.configFile."hypr/keybind-index.lua".text = hypr.keybindIndex apps;
