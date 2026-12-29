@@ -43,8 +43,12 @@
 
       ${builtins.readFile ../assets/AGENTS.md}
     '';
-    agents = {
-      coding-agent = ../assets/agent-roles/coding.md;
-    };
+    agents =
+      lib.mapAttrs' (name: _: lib.nameValuePair (lib.removeSuffix ".md" name) (../assets/agents/${name}))
+        (
+          lib.filterAttrs (name: type: type == "regular" || lib.hasSuffix ".md" name) (
+            builtins.readDir ../assets/agents
+          )
+        );
   };
 }
