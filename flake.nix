@@ -69,7 +69,7 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
     hermes-agent = {
-      url = "github:soriPhoono/hermes-agent/feat/nix-profile-bot-mode";
+      url = "github:NousResearch/hermes-agent";
       inputs = {
         flake-parts.follows = "flake-parts";
         home-manager.follows = "home-manager";

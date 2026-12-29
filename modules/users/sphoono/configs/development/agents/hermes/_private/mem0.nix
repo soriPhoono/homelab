@@ -52,34 +52,39 @@ let
   # Bundle mem0ai's closure into one module without the packages the venv
   # has, so it imports against the venv's copies instead.
   mem0Python = python.pkgs.toPythonModule (
-    pkgs.runCommand "hermes-mem0-python" { } ''
-      ${python}/bin/python3 - ${hermesVenv}/${sitePackages} $out/${sitePackages} ${
-        toString (python.pkgs.requiredPythonModules [ mem0ai ])
-      } <<'PY'
-      import pathlib, re, sys
+    pkgs.runCommand "hermes-mem0-python"
+      {
+        pname = "hermes-mem0-python";
+        inherit (mem0ai) version;
+      }
+      ''
+        ${python}/bin/python3 - ${hermesVenv}/${sitePackages} $out/${sitePackages} ${
+          toString (python.pkgs.requiredPythonModules [ mem0ai ])
+        } <<'PY'
+        import pathlib, re, sys
 
-      def names(site):
-          found = set()
-          for info in pathlib.Path(site).glob("*.dist-info"):
-              for line in (info / "METADATA").read_text(errors="replace").splitlines():
-                  if line.startswith("Name:"):
-                      found.add(re.sub(r"[-_.]+", "-", line.split(":", 1)[1].strip()).lower())
-                      break
-          return found
+        def names(site):
+            found = set()
+            for info in pathlib.Path(site).glob("*.dist-info"):
+                for line in (info / "METADATA").read_text(errors="replace").splitlines():
+                    if line.startswith("Name:"):
+                        found.add(re.sub(r"[-_.]+", "-", line.split(":", 1)[1].strip()).lower())
+                        break
+            return found
 
-      core, out, packages = names(sys.argv[1]), pathlib.Path(sys.argv[2]), sys.argv[3:]
-      out.mkdir(parents=True)
-      for package in packages:
-          site = pathlib.Path(package) / "${sitePackages}"
-          provided = names(site) if site.is_dir() else set()
-          if not provided or provided & core:
-              continue
-          for entry in site.iterdir():
-              target = out / entry.name
-              if entry.name != "__pycache__" and not target.exists():
-                  target.symlink_to(entry)
-      PY
-    ''
+        core, out, packages = names(sys.argv[1]), pathlib.Path(sys.argv[2]), sys.argv[3:]
+        out.mkdir(parents=True)
+        for package in packages:
+            site = pathlib.Path(package) / "${sitePackages}"
+            provided = names(site) if site.is_dir() else set()
+            if not provided or provided & core:
+                continue
+            for entry in site.iterdir():
+                target = out / entry.name
+                if entry.name != "__pycache__" and not target.exists():
+                    target.symlink_to(entry)
+        PY
+      ''
   );
 in
 {

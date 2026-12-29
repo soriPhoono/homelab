@@ -454,16 +454,15 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1795997686,
-        "narHash": "sha256-CuEz5Re/n48DlxBP8uEO9030h2GzPXAZJbPEgOtjslg=",
-        "owner": "soriPhoono",
+        "lastModified": 1798502455,
+        "narHash": "sha256-p5yKVdaeEWF24SPmZ5Jz0aydHl2CNGh7cioX47R7N50=",
+        "owner": "NousResearch",
         "repo": "hermes-agent",
-        "rev": "40bdac69beddcaf90225f5da662402c6f7a5b8f8",
+        "rev": "beb40de5c5055a6d51faf72acf4b5fe3b16d51b3",
         "type": "github"
       },
       "original": {
-        "owner": "soriPhoono",
-        "ref": "feat/nix-profile-bot-mode",
+        "owner": "NousResearch",
         "repo": "hermes-agent",
         "type": "github"
       }
@@ -672,11 +671,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798500502,
-        "narHash": "sha256-KwfMYE928l8/BqWylWduo2pboDBXmO/PieT6l+fb56c=",
+        "lastModified": 1798502524,
+        "narHash": "sha256-zsN8pT2TU3Mz5LitaObP2E8TA3d33FK8EcMwWtfGjdE=",
         "owner": "sudosubin",
         "repo": "nix-skills",
-        "rev": "b24a3ab688377b0ad5e7f013c476c05af961136b",
+        "rev": "f2a499033e49b87a6a1c3e1743119385cff521f2",
         "type": "github"
       },
       "original": {
@@ -790,11 +789,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798500163,
-        "narHash": "sha256-/nwnA8+hSmoj21Qbz1jDRDhiWhSPTdV8Hie53Jlbu5s=",
+        "lastModified": 1798502149,
+        "narHash": "sha256-SusxkzM/JBv2V8EZbVhNUXVSNMMTZcEPvZv7IchNJL4=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "761d6f235a554711218850ab9c3e872e674d8f62",
+        "rev": "3b01e615edf5b9a094f9bad1f9b56dd9459fcf24",
         "type": "github"
       },
       "original": {
