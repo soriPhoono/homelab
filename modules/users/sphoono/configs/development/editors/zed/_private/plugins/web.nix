@@ -13,7 +13,6 @@
     extraPackages = with pkgs; [
       superhtml
       emmet-language-server
-      vue-language-server
     ];
     userSettings.languages.HTML = {
       # superhtml for diagnostics and formatting, as in Neovim.

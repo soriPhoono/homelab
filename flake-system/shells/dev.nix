@@ -11,6 +11,12 @@ let
     # MY_ENV_VAR = "Hello, World!";
     # MY_OTHER_ENV_VAR = "Goodbye, World!";
   };
+  # nixpkgs' commitizen 4.19.4 rejects the newer `deprecated` 3.x metadata,
+  # and two regression tests use pytest parameter IDs that changed in 9.2.
+  commitizen = pkgs.commitizen.overridePythonAttrs (old: {
+    pythonRelaxDeps = [ "deprecated" ];
+    disabledTests = (old.disabledTests or [ ]) ++ [ "test_breaking_change_content_v1_beta" ];
+  });
 in
 with pkgs;
 mkShell {

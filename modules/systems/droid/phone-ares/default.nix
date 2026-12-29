@@ -32,6 +32,5 @@
     den.aspects.sphoono.development.agents.claude-code
     den.aspects.sphoono.development.agents.opencode
     den.aspects.sphoono.development.tools.gh
-    den.aspects.sphoono.development.tools.herdr
   ];
 }

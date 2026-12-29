@@ -1,0 +1,16 @@
+--- a/llvm_zluda/build.rs
++++ b/llvm_zluda/build.rs
+@@ -120,9 +120,11 @@
+ // being useful, see here: https://github.com/rust-lang/cargo/issues/11054
+ fn try_get_build_profile_name() -> String {
+     let mut path = PathBuf::from(env::var("OUT_DIR").unwrap());
++    // Newer Cargo inserts a hash directory under build/<pkg>/<hash>/out.
++    while path.file_name().map_or(false, |name| name != "build") {
++        path.pop();
++    }
+-    path.pop();
+-    path.pop();
+     path.pop();
+     let name = path.file_name().unwrap().to_str().unwrap();
+     if !["debug", "dev-llvm", "release", "release-lto"].contains(&name) {
+         panic!("Unknown build profile: {}", name);

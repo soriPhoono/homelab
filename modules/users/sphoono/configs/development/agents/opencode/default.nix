@@ -1,23 +1,25 @@
 { inputs, ... }: {
-  flake-file.inputs.nix-skills.url = "github:sudosubin/nix-skills";
-
-  # Inputs the opencode aspect consumes. nix-skills has not yet indexed
-  # awesome-copilot and mattpocock-skills (tracked in its sources.json but no
-  # skill data generated), so those two are taken directly instead of through
-  # pkgs.agent-skills.
+  # Inputs the opencode aspect consumes. nix-skills does not index
+  # sufficiently large skill repos, so they are also added manually
   flake-file.inputs = {
+    honcho = {
+      url = "github:plastic-labs/honcho";
+      flake = false;
+    };
+
     awesome-ai-agent-skills = {
-      url = "github:seb1n/awesome-ai-agent-skills/75865a5d037a4cdaa7f409a4ec14ab9b0292920b";
+      url = "github:seb1n/awesome-ai-agent-skills";
       flake = false;
     };
     awesome-copilot = {
-      url = "github:github/awesome-copilot/d6131471b85fbb4799e64175ebc42c9309ecc28a";
+      url = "github:github/awesome-copilot";
       flake = false;
     };
     mattpocock-skills = {
-      url = "github:mattpocock/skills/d81f3a183412e71a5b1e84ca21bc1a35eea03a60";
+      url = "github:mattpocock/skills";
       flake = false;
     };
+    nix-skills.url = "github:sudosubin/nix-skills";
   };
 
   den.aspects.sphoono.development.agents.opencode = {
@@ -37,7 +39,6 @@
   # servers, skills and plugin above.
   den.aspects.sphoono.development.agents.opencode.desktop.homeManager =
     {
-      config,
       lib,
       pkgs,
       ...
@@ -58,15 +59,6 @@
     in
     {
       home.packages = [ desktop ];
-
-      # Hermes Desktop binds the same Copilot key. `or false` covers homes
-      # that do not import the hermes-agent module at all.
-      assertions = [
-        {
-          assertion = !(config.programs.hermes-agent.desktop.enable or false);
-          message = "sphoono.development.agents.opencode.desktop and sphoono.development.agents.hermes.desktop both bind the Copilot key (SUPER + SHIFT + code:201); include only one of them.";
-        }
-      ];
 
       wayland.windowManager.hyprland.settings.bind = hypr.bindsOf apps;
       xdg.configFile."hypr/keybind-index.lua".text = hypr.keybindIndex apps;

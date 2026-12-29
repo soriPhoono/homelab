@@ -1,6 +1,7 @@
 {
   programs.nvf.settings.vim.languages.vue = {
-    enable = true;
+    # Disabled until vue-language-server evaluates (pnpm is marked insecure).
+    enable = false;
     # vue-language-server delegates TypeScript requests to vtsls.
     lsp.servers = [
       "vue-language-server"

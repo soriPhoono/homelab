@@ -16,6 +16,9 @@
         hardware.amdgpu = {
           opencl.enable = true;
           zluda.enable = true;
+          zluda.package = pkgs.zluda.overrideAttrs (old: {
+            patches = (old.patches or [ ]) ++ [ ./_private/zluda-cargo-profile.patch ];
+          });
         };
         systemd.tmpfiles.rules = [
           "L+ /opt/rocm/hip - - - - ${pkgs.rocmPackages.clr}"
