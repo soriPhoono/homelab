@@ -25,6 +25,8 @@
         den.aspects.core.networking.network-manager
         den.aspects.core.networking.tailscale
         den.aspects.core.networking.openssh
+        # -- Desktop security --
+        den.aspects.desktop.security.sandboxing
         # -- Desktop environment --
         den.aspects.desktop.greeters.sddm
         den.aspects.desktop.managers.hyprland

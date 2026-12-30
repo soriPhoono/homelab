@@ -18,6 +18,8 @@
       den.aspects.core.swap.zram
       den.aspects.core.networking.network-manager
       den.aspects.core.networking.tailscale
+      # -- Desktop security --
+      den.aspects.desktop.security.sandboxing
       # -- Desktop environment --
       den.aspects.desktop.environments.kde
       # -- Core desktop features --
