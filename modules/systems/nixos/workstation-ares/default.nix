@@ -117,6 +117,7 @@
 
       den.aspects.sphoono.development
       den.aspects.sphoono.development.desktop
+      den.aspects.strata.intel.inkling
 
       den.aspects.hosting.gaming.client
     ];

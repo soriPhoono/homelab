@@ -7,8 +7,10 @@
 {
   imports = [
     ./plugins/honcho.nix
+    (import ./plugins/model-discovery.nix { inherit inputs pkgs; })
 
     ./providers/9router.nix
+    ./providers/strata.nix
 
     (import ./skills.nix { inherit inputs lib pkgs; })
     ./mcp.nix
@@ -41,6 +43,11 @@
                   lib.escapeShellArg config.sops.secrets."api/honcho-api-key".path
                 } ] || export HONCHO_API_KEY="$(< ${
                   lib.escapeShellArg config.sops.secrets."api/honcho-api-key".path
+                })"' \
+                --run '[ ! -r ${
+                  lib.escapeShellArg config.sops.secrets."api/9router-api-key".path
+                } ] || export NINEROUTER_API_KEY="$(< ${
+                  lib.escapeShellArg config.sops.secrets."api/9router-api-key".path
                 })"' \
                 --set HONCHO_WORKSPACE software-development \
                 --set HONCHO_PEER_NAME ${lib.escapeShellArg config.home.username}

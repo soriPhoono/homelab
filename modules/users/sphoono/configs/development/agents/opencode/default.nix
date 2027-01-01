@@ -6,7 +6,12 @@
       url = "github:plastic-labs/honcho";
       flake = false;
     };
+    opencode-models-discovery = {
+      url = "github:soriPhoono/opencode-models-discovery/feat/9router-metadata";
+      flake = false;
+    };
 
+    nix-skills.url = "github:sudosubin/nix-skills";
     awesome-ai-agent-skills = {
       url = "github:seb1n/awesome-ai-agent-skills";
       flake = false;
@@ -19,7 +24,6 @@
       url = "github:mattpocock/skills";
       flake = false;
     };
-    nix-skills.url = "github:sudosubin/nix-skills";
   };
 
   den.aspects.sphoono.development.agents.opencode = {

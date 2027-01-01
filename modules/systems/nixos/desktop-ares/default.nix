@@ -114,6 +114,7 @@
 
         den.aspects.sphoono.development
         den.aspects.sphoono.development.desktop
+        den.aspects.strata.rx7900xtx.qwen4
 
         den.aspects.sphoono.content-creation
 
