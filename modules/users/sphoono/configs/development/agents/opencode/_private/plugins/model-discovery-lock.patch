@@ -1,0 +1,123 @@
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -570,7 +570,9 @@
+       "license": "MIT",
+       "engines": {
+         "node": ">=18"
+-      }
++      },
++      "resolved": "https://registry.npmjs.org/@bcoe/v8-coverage/-/v8-coverage-1.0.2.tgz",
++      "integrity": "sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA=="
+     },
+     "node_modules/@cacheable/memory": {
+       "version": "2.2.0",
+@@ -2647,7 +2649,9 @@
+     "node_modules/@standard-schema/spec": {
+       "version": "1.1.0",
+       "dev": true,
+-      "license": "MIT"
++      "license": "MIT",
++      "resolved": "https://registry.npmjs.org/@standard-schema/spec/-/spec-1.1.0.tgz",
++      "integrity": "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="
+     },
+     "node_modules/@tufjs/canonical-json": {
+       "version": "2.0.0",
+@@ -2694,7 +2698,9 @@
+     "node_modules/@types/estree": {
+       "version": "1.0.8",
+       "dev": true,
+-      "license": "MIT"
++      "license": "MIT",
++      "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.8.tgz",
++      "integrity": "sha512-dWHzHa2WqEXI/O1E9OjrocMTKJl2mSrEolh1Iomrv6U+JuNwaHXsXx9bLu5gG7BUWFIN0skIQJQ/L1rIex4X6w=="
+     },
+     "node_modules/@types/json-schema": {
+       "version": "7.0.15",
+@@ -3377,7 +3383,9 @@
+       },
+       "engines": {
+         "node": ">= 8"
+-      }
++      },
++      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
++      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA=="
+     },
+     "node_modules/data-uri-to-buffer": {
+       "version": "4.0.1",
+@@ -3463,7 +3471,9 @@
+       "license": "Apache-2.0",
+       "engines": {
+         "node": ">=8"
+-      }
++      },
++      "resolved": "https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz",
++      "integrity": "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ=="
+     },
+     "node_modules/ecdsa-sig-formatter": {
+       "version": "1.0.11",
+@@ -4277,7 +4287,9 @@
+     "node_modules/isexe": {
+       "version": "2.0.0",
+       "dev": true,
+-      "license": "ISC"
++      "license": "ISC",
++      "resolved": "https://registry.npmjs.org/isexe/-/isexe-2.0.0.tgz",
++      "integrity": "sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw=="
+     },
+     "node_modules/js-tokens": {
+       "version": "10.0.2",
+@@ -5425,7 +5437,9 @@
+       "license": "MIT",
+       "engines": {
+         "node": ">=8"
+-      }
++      },
++      "resolved": "https://registry.npmjs.org/path-key/-/path-key-3.1.1.tgz",
++      "integrity": "sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q=="
+     },
+     "node_modules/path-scurry": {
+       "version": "2.0.2",
+@@ -5745,7 +5759,9 @@
+       },
+       "engines": {
+         "node": ">=8"
+-      }
++      },
++      "resolved": "https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz",
++      "integrity": "sha512-kHxr2zZpYtdmrN1qDjrrX/Z1rR1kG8Dx+gkpK1G4eXmvXswmcE1hTWBWYUzlraYw1/yZp6YuDY77YtvbN0dmDA=="
+     },
+     "node_modules/shebang-regex": {
+       "version": "3.0.0",
+@@ -5753,7 +5769,9 @@
+       "license": "MIT",
+       "engines": {
+         "node": ">=8"
+-      }
++      },
++      "resolved": "https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz",
++      "integrity": "sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A=="
+     },
+     "node_modules/signal-exit": {
+       "version": "4.1.0",
+@@ -6304,7 +6322,9 @@
+       },
+       "engines": {
+         "node": ">= 8"
+-      }
++      },
++      "resolved": "https://registry.npmjs.org/which/-/which-2.0.2.tgz",
++      "integrity": "sha512-BLI3Tl1TW3Pvl70l3yq3Y64i+awpwXqsGBYWkkqMtnbXgrMD+yj7rhW0kuEDxzJaYXGjEW5ogapKNMEKNMjibA=="
+     },
+     "node_modules/why-is-node-running": {
+       "version": "3.2.1",
+@@ -6439,7 +6459,9 @@
+       "license": "MIT",
+       "funding": {
+         "url": "https://github.com/sponsors/colinhacks"
+-      }
++      },
++      "resolved": "https://registry.npmjs.org/zod/-/zod-4.1.8.tgz",
++      "integrity": "sha512-5R1P+WwQqmmMIEACyzSvo4JXHY5WiAFHRMg+zBZKgKS+Q1viRa0C1hmUKtHltoIFKtIdki3pRxkmpP74jnNYHQ=="
+     }
+   }
+ }

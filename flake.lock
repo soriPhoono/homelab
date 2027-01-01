@@ -811,6 +811,23 @@
         "type": "github"
       }
     },
+    "opencode-models-discovery": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798819682,
+        "narHash": "sha256-beUt17eEC5cJcyL3mNcz9jVkVUNeqTF5+vmQOkYYg5Y=",
+        "owner": "soriPhoono",
+        "repo": "opencode-models-discovery",
+        "rev": "4f8068d9fe23658d2190c9752976efd61b97ab71",
+        "type": "github"
+      },
+      "original": {
+        "owner": "soriPhoono",
+        "ref": "feat/9router-metadata",
+        "repo": "opencode-models-discovery",
+        "type": "github"
+      }
+    },
     "pre-commit-hooks": {
       "inputs": {
         "flake-compat": "flake-compat_3",
@@ -882,9 +899,11 @@
         "nixpkgs": "nixpkgs_2",
         "nur": "nur",
         "nvf": "nvf",
+        "opencode-models-discovery": "opencode-models-discovery",
         "pre-commit-hooks": "pre-commit-hooks",
         "qylock": "qylock",
         "sops-nix": "sops-nix",
+        "strata-nix": "strata-nix",
         "stylix": "stylix",
         "systems": "systems",
         "templates": "templates",
@@ -927,6 +946,26 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
+        "type": "github"
+      }
+    },
+    "strata-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798570485,
+        "narHash": "sha256-TzZkkjhjEYAQZk8HMn3twsHRzh/tJLt5Gz+zOvq6H64=",
+        "owner": "MaximRock",
+        "repo": "strata-nix",
+        "rev": "c82bce8725da8deef0b2f14903e4e1667d967c7f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MaximRock",
+        "repo": "strata-nix",
         "type": "github"
       }
     },
